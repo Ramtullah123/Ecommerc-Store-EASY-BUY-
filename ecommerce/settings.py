@@ -152,5 +152,14 @@ RAZORPAY_KEY_ID     = 'rzp_test_SyiYqDEB4HRX7G'
 RAZORPAY_KEY_SECRET = 'XgrHivKC2Mi1a5SEfv8cTWmC'
 
 import os
+
 ALLOWED_HOSTS = ['*']
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # ← yeh add karo 2nd line pe
+    # ... baaki same
+]
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
